@@ -1,6 +1,6 @@
  # Todo CLI
 
-A simple, fast, in-memory command-line todo application built with Python and Typer.
+A simple, fast, persistent command-line todo application built with Python and Typer.
 
 ## Features
 
@@ -9,6 +9,8 @@ A simple, fast, in-memory command-line todo application built with Python and Ty
 - **Update Task** - Modify task title or description
 - **Delete Task** - Remove tasks with confirmation
 - **Toggle Status** - Mark tasks complete or incomplete
+- **Persistent Storage** - All tasks are saved to a SQLite database (todo.db)
+- **Data Migration** - Automatically migrates existing todos.json data to the database
 
 ## Prerequisites
 
@@ -185,7 +187,7 @@ todo/
 │   ├── models/          # Data models
 │   │   └── task.py      # Task dataclass
 │   ├── storage/         # Storage layer
-│   │   └── memory.py    # In-memory storage
+│   │   └── database.py  # Database storage
 │   ├── commands/        # CLI commands
 │   │   ├── add.py
 │   │   ├── list.py
@@ -196,6 +198,7 @@ todo/
 │       └── helpers.py
 ├── specs/               # Specifications
 ├── pyproject.toml       # Project config
+├── todo.db              # SQLite database file (created automatically)
 └── README.md
 ```
 
@@ -203,13 +206,21 @@ todo/
 
 - **Python 3.13+** - Modern Python with latest features
 - **Typer** - CLI framework built on Click
+- **SQLAlchemy** - ORM for database operations
+- **SQLite** - Local database for persistent storage
 - **UV** - Fast Python package manager
-- **File-Based Storage** - Tasks are persisted in todos.json in the current directory
+
+## Database Setup
+
+The application automatically creates and manages the SQLite database file `todo.db` in the project root directory. The database is created on first run and will persist between application sessions.
+
+### Migration from Legacy Format
+If you have an existing `todos.json` file from the previous version of the application, it will be automatically migrated to the new database format on first run. The original `todos.json` file will be backed up as `todos.json.migrated`.
 
 ## Limitations
 
 - No concurrent access support (single user)
-- Task IDs are generated per session
+- Task IDs are persistent across sessions
 
 ## Development
 

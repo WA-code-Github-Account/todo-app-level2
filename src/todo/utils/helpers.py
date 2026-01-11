@@ -4,6 +4,9 @@ This module provides common utilities including ID generation,
 input validation, text formatting, and table rendering.
 """
 
+import json
+from pathlib import Path
+from typing import Any
 from todo.exceptions import EmptyTitleError
 
 
@@ -110,3 +113,22 @@ def format_table(headers: list[str], rows: list[list[str]], col_widths: list[int
     lines.append(make_separator())
 
     return "\n".join(lines)
+
+
+def safe_read_from_file(file_path: str, encoding: str = 'utf-8'):
+    """Safely read data from a file.
+    
+    Args:
+        file_path: Path to the file to read from
+        encoding: File encoding (default: utf-8)
+    
+    Returns:
+        File content or None if error occurred
+    """
+    try:
+        with open(file_path, 'r', encoding=encoding) as f:
+            content = f.read()
+        return json.loads(content) if file_path.endswith('.json') else content
+    except Exception as e:
+        print(f"Error reading from file {file_path}: {str(e)}")
+        return None

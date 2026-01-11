@@ -1,4 +1,4 @@
-  this is my github account #!/usr/bin/env pwsh
+#!/usr/bin/env pwsh
 # Create a new feature
 [CmdletBinding()]
 param(

@@ -1,9 +1,9 @@
 """Storage package for the Todo CLI application.
 
 This package contains storage implementations for persisting tasks.
-Currently provides file-based storage with JSON persistence.
+Currently provides database storage with SQLite persistence.
 """
 
-from todo.storage.file import FileStorage, storage
+from todo.storage.database import TaskDatabaseStorage, storage
 
-__all__ = ["FileStorage", "storage"]
+__all__ = ["TaskDatabaseStorage", "storage"]

@@ -4,7 +4,6 @@ This module defines the Typer application and wires up all commands.
 """
 
 from typing import Annotated, Optional
-
 import typer
 
 from todo import __app_name__, __version__
@@ -13,6 +12,16 @@ from todo.commands.delete import delete_task
 from todo.commands.list import list_tasks
 from todo.commands.toggle import toggle_status
 from todo.commands.update import update_task
+
+# Initialize database on startup
+from todo.models.database import init_db
+init_db()
+
+# Run migration if needed
+from todo.storage.migration import needs_migration, migrate_from_json_to_db
+if needs_migration():
+    print("Detected legacy data. Running migration...")
+    migrate_from_json_to_db()
 
 app = typer.Typer(
     name="todo",

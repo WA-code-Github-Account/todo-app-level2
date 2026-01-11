@@ -6,6 +6,7 @@ to represent and manage todo items throughout the application.
 
 from dataclasses import dataclass, field
 from datetime import datetime
+from typing import Optional
 
 
 class TaskStatus:
@@ -55,14 +56,22 @@ class Task:
         title: Task title (required, non-empty).
         description: Task description (optional, defaults to empty string).
         status: Task status ('incomplete' or 'complete').
+        priority: Task priority ('low', 'medium', 'high').
+        category: Task category (optional).
+        due_date: Task due date (optional).
         created_at: Timestamp when the task was created.
+        updated_at: Timestamp when the task was last updated.
     """
 
     id: int  # Changed from str to int for numeric IDs
     title: str
     description: str = ""
     status: str = field(default=TaskStatus.INCOMPLETE)
+    priority: str = field(default="medium")
+    category: Optional[str] = None
+    due_date: Optional[datetime] = None
     created_at: datetime = field(default_factory=datetime.now)
+    updated_at: datetime = field(default_factory=datetime.now)
 
     def is_complete(self) -> bool:
         """Check if the task is marked as complete.
