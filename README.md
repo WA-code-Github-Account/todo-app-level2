@@ -1,6 +1,6 @@
- # Todo CLI
+# Todo Web Application
 
-A simple, fast, persistent command-line todo application built with Python and Typer.
+A simple, fast, persistent web-based todo application built with Python, FastAPI, and SQLAlchemy.
 
 ## Features
 
@@ -10,303 +10,89 @@ A simple, fast, persistent command-line todo application built with Python and T
 - **Delete Task** - Remove tasks with confirmation
 - **Toggle Status** - Mark tasks complete or incomplete
 - **Persistent Storage** - All tasks are saved to a SQLite database (todo.db)
-- **Data Migration** - Automatically migrates existing todos.json data to the database
+- **Responsive Web Interface** - Clean, modern UI that works on all devices
+- **Interactive API Docs** - Built-in API documentation at /docs
 
-## Prerequisites
+## Technologies Used
+
+- **Python 3.13+** - Modern Python with latest features
+- **FastAPI** - High-performance web framework with automatic API documentation
+- **SQLAlchemy** - ORM for database operations
+- **SQLite** - Local database for persistent storage
+- **Jinja2** - Template engine for HTML rendering
+- **Bootstrap** - Responsive CSS framework
+
+## Local Development
+
+### Prerequisites
 
 - Python 3.13 or higher
-- UV package manager
 
-## Installation
+### Installation
 
-### 1. Clone the repository
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/WA-code-Github-Account/todo-app-level2.git
+   cd todo-app-level2
+   ```
 
-```bash
-git clone <repository-url>
-cd todo
-```
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-### 2. Install with UV
+3. Run the application:
+   ```bash
+   cd web
+   uvicorn main:app --reload --host 0.0.0.0 --port 8000
+   ```
 
-```bash
-uv sync
-```
+4. Access the application:
+   - Main app: http://127.0.0.1:8000
+   - Interactive API docs: http://127.0.0.1:8000/docs
+   - Alternative API docs: http://127.0.0.1:8000/redoc
 
-### 3. Verify installation
+## Deployment
 
-```bash
-uv run todo --version
-```
+This application is configured for deployment on PythonAnywhere:
 
-## Quick Start
-
-```bash
-# Add your first task
-uv run todo add "Learn Python"
-
-# Add a task with description
-uv run todo add "Read documentation" -d "Focus on Typer library"
-
-# View all tasks
-uv run todo list
-
-# Mark a task complete
-uv run todo toggle 1
-
-# Delete a task
-uv run todo delete 1 -f
-```
-
-## Usage
-
-### Add a Task
-
-Create a new task with a title and optional description.
-
-```bash
-# Basic usage
-todo add "Task title"
-
-# With description
-todo add "Task title" -d "Task description"
-todo add "Task title" --description "Task description"
-```
-
-**Examples:**
-```bash
-todo add "Buy groceries"
-todo add "Complete report" -d "Q4 financial report by Friday"
-todo add "Call mom" --description "Wish her happy birthday"
-```
-
-### List Tasks
-
-View all tasks or filter by status.
-
-```bash
-# List all tasks
-todo list
-
-# Filter by status
-todo list -s incomplete
-todo list -s complete
-todo list --status incomplete
-```
-
-**Output:**
-```
-┌──────────────┬─────────────────────┬────────────┬─────────────────────────┐
-│ ID           │ Title               │ Status     │ Description             │
-├──────────────┼─────────────────────┼────────────┼─────────────────────────┤
-│ 1            │ Buy groceries       │ incomplete │ Milk, eggs, bread       │
-│ 2            │ Complete report     │ complete   │ Q4 financial report     │
-└──────────────┴─────────────────────┴────────────┴─────────────────────────┘
-
-Total: 2 task(s) (1 complete, 1 incomplete)
-```
-
-### Update a Task
-
-Modify a task's title and/or description.
-
-```bash
-# Update title
-todo update <task_id> -t "New title"
-todo update <task_id> --title "New title"
-
-# Update description
-todo update <task_id> -d "New description"
-todo update <task_id> --description "New description"
-
-# Update both
-todo update <task_id> -t "New title" -d "New description"
-```
-
-**Examples:**
-```bash
-todo update 1 -t "Buy organic groceries"
-todo update 1 -d "From the farmers market"
-todo update 1 -t "Shopping" -d "Weekly groceries"
-```
-
-### Delete a Task
-
-Remove a task from the list.
-
-```bash
-# With confirmation prompt
-todo delete <task_id>
-
-# Skip confirmation
-todo delete <task_id> -f
-todo delete <task_id> --force
-```
-
-**Examples:**
-```bash
-todo delete 1      # Asks for confirmation
-todo delete 1 -f   # Deletes immediately
-```
-
-### Toggle Status
-
-Switch a task between complete and incomplete.
-
-```bash
-todo toggle <task_id>
-```
-
-**Example:**
-```bash
-todo toggle 1
-# Output: ✓ Task '1' marked as complete!
-#         Title: Buy groceries
-#         Status: incomplete → complete
-```
-
-## Command Reference
-
-| Command | Description | Options |
-|---------|-------------|---------|
-| `todo add <title>` | Add a new task | `-d, --description` |
-| `todo list` | List all tasks | `-s, --status` |
-| `todo update <id>` | Update a task | `-t, --title`, `-d, --description` |
-| `todo delete <id>` | Delete a task | `-f, --force` |
-| `todo toggle <id>` | Toggle task status | - |
-| `todo --version` | Show version | - |
-| `todo --help` | Show help | - |
+1. Create an account at https://www.pythonanywhere.com/
+2. Fork this repository or upload the code
+3. Create a new web app using Manual Configuration (for any Python version)
+4. Set up a virtual environment and install dependencies from requirements.txt
+5. Configure the WSGI file to point to your FastAPI application
 
 ## Project Structure
 
 ```
 todo/
-├── src/todo/
-│   ├── __init__.py      # Package metadata
-│   ├── main.py          # CLI entry point
-│   ├── exceptions.py    # Custom exceptions
-│   ├── models/          # Data models
-│   │   └── task.py      # Task dataclass
-│   ├── storage/         # Storage layer
-│   │   └── database.py  # Database storage
-│   ├── commands/        # CLI commands
-│   │   ├── add.py
-│   │   ├── list.py
-│   │   ├── update.py
-│   │   ├── delete.py
-│   │   └── toggle.py
-│   └── utils/           # Utilities
-│       └── helpers.py
-├── specs/               # Specifications
-├── pyproject.toml       # Project config
+├── requirements.txt      # Python dependencies
+├── render.yaml          # Render deployment configuration
+├── web/                 # Web application directory
+│   ├── main.py          # FastAPI application entry point
+│   ├── templates/       # HTML templates
+│   │   └── index.html
+│   └── static/          # Static files (CSS, JS)
+│       └── style.css
+├── src/                 # CLI application source (optional)
 ├── todo.db              # SQLite database file (created automatically)
 └── README.md
 ```
 
-## Technology Stack
+## API Endpoints
 
-- **Python 3.13+** - Modern Python with latest features
-- **Typer** - CLI framework built on Click
-- **SQLAlchemy** - ORM for database operations
-- **SQLite** - Local database for persistent storage
-- **UV** - Fast Python package manager
+- `GET /` - Main page with all tasks
+- `GET /tasks` - List tasks with optional status filter
+- `POST /tasks` - Create a new task
+- `POST /tasks/{task_id}` - Update or delete a task
+- `POST /tasks/{task_id}/toggle` - Toggle task status
+- `GET /docs` - Interactive API documentation
+- `GET /redoc` - Alternative API documentation
 
 ## Database Setup
 
-The application automatically creates and manages the SQLite database file `todo.db` in the project root directory. The database is created on first run and will persist between application sessions.
-
-### Migration from Legacy Format
-If you have an existing `todos.json` file from the previous version of the application, it will be automatically migrated to the new database format on first run. The original `todos.json` file will be backed up as `todos.json.migrated`.
-
-## Limitations
-
-- No concurrent access support (single user)
-- Task IDs are persistent across sessions
-
-## Development
-
-### Run directly
-
-```bash
-cd src
-python -m todo.main --help
-```
-
-### Run tests
-
-```bash
-python test_integration.py
-```
+The application automatically creates and manages the SQLite database file `todo.db` in the web directory. The database is created on first run and will persist between application sessions.
 
 ## License
 
 MIT License - see LICENSE file for details.
-
-## Quick Reference - All Commands
-
-### Adding Tasks
-```bash
-uv run todo add "Task title"
-uv run todo add "Task title" -d "Task description"
-```
-
-### Listing Tasks
-```bash
-uv run todo list
-uv run todo list -s complete      # Show only completed tasks
-uv run todo list -s incomplete    # Show only incomplete tasks
-```
-
-### Updating Task Title
-```bash
-uv run todo update 1 -t "New title for task 1"
-uv run todo update 2 -t "New title for task 2"
-uv run todo update 3 -t "New title for task 3"
-# ... and so on for any task ID
-```
-
-### Updating Task Description
-```bash
-uv run todo update 1 -d "New description for task 1"
-uv run todo update 2 -d "New description for task 2"
-uv run todo update 3 -d "New description for task 3"
-# ... and so on for any task ID
-```
-
-### Updating Both Title and Description
-```bash
-uv run todo update 1 -t "New title" -d "New description"
-uv run todo update 2 -t "New title" -d "New description"
-uv run todo update 3 -t "New title" -d "New description"
-# ... and so on for any task ID
-```
-
-### Toggling Task Status (Complete/Incomplete)
-```bash
-uv run todo toggle 1    # Toggle status of task 1
-uv run todo toggle 2    # Toggle status of task 2
-uv run todo toggle 3    # Toggle status of task 3
-# ... and so on for any task ID
-```
-
-### Deleting Tasks
-```bash
-uv run todo delete 1        # Delete task 1 with confirmation prompt
-uv run todo delete 1 -f     # Delete task 1 without confirmation (force)
-uv run todo delete 2 -f     # Delete task 2 without confirmation (force)
-uv run todo delete 3 -f     # Delete task 3 without confirmation (force)
-# ... and so on for any task ID
-```
-
-### Help Commands
-```bash
-uv run todo --help          # Show all commands
-uv run todo add --help      # Show help for add command
-uv run todo update --help   # Show help for update command
-uv run todo delete --help   # Show help for delete command
-uv run todo toggle --help   # Show help for toggle command
-uv run todo list --help     # Show help for list command
-```
-
----
-
-Built with Claude Code for Hackathon 2 Part 1 using SpecKit Plus framework.

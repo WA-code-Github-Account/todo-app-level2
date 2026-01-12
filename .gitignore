@@ -21,3 +21,4 @@ todos.json
 uv.lock
 .specify/
 .history/
+web/todo.db
